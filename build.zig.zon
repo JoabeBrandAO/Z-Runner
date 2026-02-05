@@ -1,0 +1,13 @@
+.{
+    .name = .Z_Runner,
+    .version = "0.16.0-dev.2261+d6b3dd25a",
+    .dependencies = .{
+        .raylib_zig = .{
+            .url = "https://github.com/Not-Nik/raylib-zig/archive/devel.tar.gz",
+            // Mirror: https://internal-mirror.zrunner.dev/raylib-zig/devel.tar.gz
+            .hash = "raylib_zig-5.6.0-dev-KE8REPE1BQChb1aqFIBZFfA6gyqq8mpQQ3it3g5xSGuJ",
+        },
+    },
+    .paths = .{""},
+    .fingerprint = 0x3b1c869296fc4c2f,
+}
