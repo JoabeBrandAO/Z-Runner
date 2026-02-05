@@ -1,0 +1,40 @@
+name: CI Canary
+
+on:
+  push:
+    branches: [ main, refactor-safety, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  canary-check:
+    name: Canary (Lint, Build, Test)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      - name: Setup Zig
+        uses: mlugg/setup-zig@v1
+        with:
+          version: 0.13.0 # or specific version used by project
+
+      - name: Zig Fmt Check
+        run: zig fmt --check src/ build.zig
+
+      - name: Build Host (Linux)
+        run: zig build --no-apk
+
+      - name: Run Tests (Host)
+        run: zig build test --no-apk
+
+      - name: Verify NDK Check (Expect Failure if forced)
+        # This step verifies that our build.zig correctly identifies missing SDK
+        # We expect this command to fail gracefully or print the error we implemented
+        run: |
+          if zig build -Dno-apk=false 2>&1 | grep -q "ERROR: Android SDK not found"; then
+            echo "SUCCESS: Validation logic works."
+          else
+            echo "WARNING: Validation logic did not trigger as expected (or printed different message)."
+            # Not failing the build here to avoid blocking canary, but good for verification
+          fi

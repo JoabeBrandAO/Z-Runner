@@ -42,6 +42,10 @@ pub fn main() !void {
     const render_types = @import("rendering/types.zig");
     var renderer = rendering.RenderManager.init();
 
+    // 7. Initialize Abstraction Layer (Feature Flag Demo)
+    const engine_monitor = @import("engines/monitor.zig");
+    try engine_monitor.init();
+
     // Game State
     var frame_count: u64 = 0;
     
